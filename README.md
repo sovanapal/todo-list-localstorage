@@ -1,53 +1,54 @@
+# Interactive To-Do List
 
-# To-Do List with LocalStorage
-# Interactive To-Do List with LocalStorage
+A responsive and user-friendly task management application developed using HTML, CSS, and JavaScript. This project allows users to organise daily activities, track task progress, and manage completed and pending tasks through a simple interface.
 
-A simple and responsive To-Do List application built using HTML, CSS and JavaScript.
+## Overview
 
-## Features
+The application provides an interactive environment for managing everyday tasks. It uses JavaScript for dynamic functionality and browser LocalStorage to maintain task data between page reloads.
 
-- Add new tasks.
-- Mark tasks as completed.
-- Undo completed tasks.
-- Delete tasks.
-- Filter tasks by All, Active and Done.
-- Clear completed tasks.
-- Display the remaining task count.
-- Automatically save tasks using LocalStorage.
-- Keep tasks after reloading the page.
-- Responsive design for mobile and desktop.
-- Dark mode support based on device settings.
+## Key Features
 
-## Technologies Used
+- **Task Management:** Add, complete, and delete tasks.
+- **Task Filtering:** View all tasks, active tasks, or completed tasks.
+- **Progress Tracking:** Display the number of remaining tasks.
+- **Clear Completed:** Remove completed tasks efficiently.
+- **Persistent Storage:** Automatically save tasks using browser LocalStorage.
+- **Responsive Interface:** Designed to work across desktop and mobile screens.
+- **Error Handling:** Handle invalid or corrupted LocalStorage data safely.
 
-- HTML5
-- CSS3
-- JavaScript
-- Browser LocalStorage
+## Technologies
 
-## Project Structure
+| Technology | Purpose |
+|---|---|
+| HTML5 | Application structure |
+| CSS3 | Styling and responsive design |
+| JavaScript (ES6) | Application logic and DOM manipulation |
+| LocalStorage | Client-side data persistence |
 
-- index.html
-- style.css
-- app.js
-- README.md
+## Implementation Details
 
-## How It Works
+- Used DOM manipulation to dynamically render task elements.
+- Implemented event listeners for task interactions.
+- Managed task data using JavaScript arrays and objects.
+- Used JSON serialization and parsing to store and retrieve tasks.
+- Implemented error handling to make data loading more reliable.
 
-The application stores all tasks in a JavaScript array.
+## Getting Started
 
-When a task is added, completed or deleted, the save function uses JSON.stringify() to convert the task array into text and stores it in LocalStorage.
+1. Clone or download this repository.
+2. Open `index.html` in a modern web browser.
+3. Add tasks and explore the available features.
 
-When the application starts, the load function uses JSON.parse() to retrieve the saved tasks.
+## Learning Outcomes
 
-The render function updates the task list whenever something changes.
-
-## How to Run
-
-1. Download or clone this repository.
-2. Open index.html in a web browser.
-3. Start adding your tasks.
+Developed practical experience with front-end development, JavaScript programming, event handling, DOM manipulation, and browser-based data persistence.
 
 ## Author
 
-Created as Project 02 – Full Stack Web Development.
+**Sovana Pal**
+
+Computer Science & Technology Student | Aspiring Software Developer
+
+---
+
+*Built as a hands-on web development project.*
