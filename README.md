@@ -4,7 +4,7 @@
 A simple task manager built with HTML, CSS and JavaScript.
 
 ## Live app
-https://sovanapal.github.io/todo-list-localstorage/
+https://github.com/sovanapal/todo-list-localstorage
 
 ## Features
 - Add, complete and delete tasks
