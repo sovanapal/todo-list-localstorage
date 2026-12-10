@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>To-Do List</title>
+<meta name="claude:search" content="A simple to-do list app. Add, complete, delete and filter tasks; tasks are saved in the browser with localStorage and remain after reload. Similar to a basic task manager or TodoMVC.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--text:#1b2a41;--muted:#6b7a90;--accent:#1d5fd1;--line:#e3e8f0;--danger:#c62f3a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151f;--card:#1a2230;--text:#e8edf5;--muted:#93a1b6;--accent:#5b9bff;--line:#2a3447;--danger:#ff6b75}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;justify-content:center;padding:24px 16px}
+main{width:100%;max-width:480px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+h1{margin:0 0 16px;font-size:1.4rem}
+form{display:flex;gap:8px}
+input[type=text]{flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font-size:1rem}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:8px 12px;font-size:.9rem}
+form button{background:var(--accent);border-color:var(--accent);color:#fff}
+ul{list-style:none;margin:16px 0 0;padding:0}
+li{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+li span{flex:1;word-break:break-word}
+li.done span{text-decoration:line-through;color:var(--muted)}
+li button[data-action=delete]{color:var(--danger)}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap;gap:8px}
+.filters{display:flex;gap:6px}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+#count{color:var(--muted);margin:0}
+.empty{color:var(--muted);text-align:center;padding:16px 0}
+</style>
+</head>
+<body>
+<main>
+  <h1>My To-Do List</h1>
+  <form id="form">
+    <input type="text" id="text" placeholder="Add a task…" autocomplete="off" aria-label="New task">
+    <button type="submit">Add</button>
+  </form>
+  <ul id="list"></ul>
+  <div class="bar">
+    <p id="count"></p>
+    <div class="filters" id="filters">
+      <button data-filter="all" class="active">All</button>
+      <button data-filter="active">Active</button>
+      <button data-filter="done">Done</button>
+    </div>
+    <button id="clear">Clear completed</button>
+  </div>
+</main>
+<script>
+var tasks = load();
+var filter = "all";
+var list = document.getElementById("list");
+var form = document.getElementById("form");
+var input = document.getElementById("text");
+
+function load() {
+  try {
+    var data = JSON.parse(localStorage.getItem("tasks"));
+    return Array.isArray(data) ? data : [];
+  } catch (e) { return []; }
+}
+function save() {
+  try { localStorage.setItem("tasks", JSON.stringify(tasks)); } catch (e) {}
+}
+function render() {
+  list.innerHTML = "";
+  var visible = tasks.filter(function (t) {
+    return filter === "all" || (filter === "done" ? t.done : !t.done);
+  });
+  if (!visible.length) {
+    var p = document.createElement("li");
+    p.className = "empty";
+    p.textContent = "Nothing here yet.";
+    list.append(p);
+  }
+  visible.forEach(function (t) {
+    var li = document.createElement("li");
+    li.dataset.id = t.id;
+    li.className = t.done ? "done" : "";
+    var label = document.createElement("span");
+    label.textContent = t.text;
+    var toggle = document.createElement("button");
+    toggle.textContent = t.done ? "Undo" : "Done";
+    toggle.dataset.action = "toggle";
+    var del = document.createElement("button");
+    del.textContent = "Delete";
+    del.dataset.action = "delete";
+    li.append(label, toggle, del);
+    list.append(li);
+  });
+  document.getElementById("count").textContent =
+    tasks.filter(function (t) { return !t.done; }).length + " left";
+  document.querySelectorAll("#filters button").forEach(function (b) {
+    b.classList.toggle("active", b.dataset.filter === filter);
+  });
+}
+
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+  var text = input.value.trim();
+  if (!text) return;
+  tasks.push({ id: Date.now(), text: text, done: false });
+  input.value = "";
+  save(); render();
+});
+list.addEventListener("click", function (e) {
+  var action = e.target.dataset.action;
+  if (!action) return;
+  var id = Number(e.target.closest("li").dataset.id);
+  if (action === "delete") tasks = tasks.filter(function (t) { return t.id !== id; });
+  if (action === "toggle") tasks.forEach(function (t) { if (t.id === id) t.done = !t.done; });
+  save(); render();
+});
+document.getElementById("filters").addEventListener("click", function (e) {
+  if (!e.target.dataset.filter) return;
+  filter = e.target.dataset.filter;
+  render();
+});
+document.getElementById("clear").addEventListener("click", function () {
+  tasks = tasks.filter(function (t) { return !t.done; });
+  save(); render();
+});
+render();
+</script>
+</body>
+</html>
